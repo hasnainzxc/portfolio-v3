@@ -15,37 +15,39 @@ export interface SideProject {
 
 export const sideprojects: SideProject[] = [
   {
-    title: 'WhatsCooking: A Comprehensive Recipe App',
-    slug: 'https://github.com/SageTheThird/WhatsCooking-iOS',
+    title: 'MidJourney Personal Assistant Bot',
+    slug: 'https://github.com/Hasnainzxc/Mid-Journey-Personal-Assistant-bot',
     banner:
-      'https://opengraph.githubassets.com/3b54907c47fa5c10891db7a9fa18e1e95719ff4b1382345ac4edfb16ff4a81c1/SageTheThird/WhatsCooking-iOS',
-    website: 'https://www.darkblock.io/',
-    description: `WhatsCooking-iOS is a robust recipe application designed to bring the world of culinary delights to the fingertips of iOS users. Built on top of TheMealDB, the app provides a vast array of recipes to explore. The application is crafted using SwiftUI for the user interface, Alamofire for networking, and RxSwift for handling asynchronous events, all tied together with the MVVM (Model-View-ViewModel) architecture. This blend of technologies ensures a smooth, responsive user experience. From amateur cooks to seasoned chefs, WhatsCooking-iOS serves as a reliable companion in the kitchen, offering a plethora of recipes to suit a variety of tastes and preferences.`,
+      'https://opengraph.githubassets.com/0/Hasnainzxc/Mid-Journey-Personal-Assistant-bot',
+    website: 'https://github.com/Hasnainzxc/Mid-Journey-Personal-Assistant-bot',
+    description: `MidJourney Personal Assistant Bot is an AI-powered automation tool designed to streamline interactions with MidJourney's AI art generation platform. This bot acts as a personal assistant for creative professionals and AI art enthusiasts, automating repetitive tasks, managing prompt queues, and optimizing the image generation workflow. Built with modern automation frameworks, it enhances productivity in AI-assisted creative workflows.`,
     shortDescription:
-      'An iOS recipe app leveraging TheMealDB, built with SwiftUI, Alamofire, RxSwift, and MVVM Architecture.',
-    repository: 'https://github.com/SageTheThird/WhatsCooking-iOS',
+      'AI-powered automation tool for streamlining MidJourney AI art generation platform interactions.',
+    repository:
+      'https://github.com/Hasnainzxc/Mid-Journey-Personal-Assistant-bot',
   },
 
   {
-    title: 'HeadlinesHay: Your Location-Based News Hub',
-    slug: 'https://github.com/SageTheThird/HeadlinesHay-iOS',
+    title: 'Spotify Playlist Automation',
+    slug: 'https://github.com/Hasnainzxc/Spotify-Playlist-Automation',
     banner:
-      'https://pbs.twimg.com/card_img/1737120209033433088/qcH3f4OK?format=jpg&name=medium',
-    website: 'https://prislo.com/',
-    description: `HeadlinesHay is a meticulously crafted news application designed for iOS users. It leverages the power of Swift, UIKit, Alamofire, Core Data, and KingFisher, all structured with the MVC architecture. The app's standout feature is its location-based news delivery, ensuring users receive the most relevant headlines. With an advanced WebView for immersive reading and a search functionality that spans various news sources, "HeadlinesHay" stands as a comprehensive news hub for the modern user.`,
+      'https://opengraph.githubassets.com/0/Hasnainzxc/Spotify-Playlist-Automation',
+    website: 'https://github.com/Hasnainzxc/Spotify-Playlist-Automation',
+    description: `Spotify Playlist Automation is an intelligent tool that automates playlist creation and management on Spotify. Leveraging the Spotify Web API, this project can analyze user listening habits, discover new music based on preferences, and automatically generate curated playlists. It's designed for music enthusiasts who want a more personalized and automated Spotify experience without the manual effort of playlist curation.`,
     shortDescription:
-      'HeadlinesHay is a location-based news application tailored for iOS. Built using Swift, UIKit, Alamofire, Core Data, and KingFisher, all structured with the MVC architecture.',
-    repository: 'https://github.com/SageTheThird/HeadlinesHay-iOS',
+      'Intelligent automation tool for Spotify playlist creation and management using Spotify Web API.',
+    repository: 'https://github.com/Hasnainzxc/Spotify-Playlist-Automation',
   },
+
   {
-    title: 'ThinkAway: A Comprehensive Information Hub',
-    slug: 'https://github.com/SageTheThird/ThinkAwayInfoApp',
+    title: 'AltServer Automation',
+    slug: 'https://github.com/Hasnainzxc/AltServer-Automation',
     banner:
-      'https://pbs.twimg.com/card_img/1736359488708280320/WK_KHE5q?format=jpg&name=medium',
-    website: 'https://dadsagree.com/',
-    description: `ThinkAway is an advanced information application tailored for users seeking a seamless experience. Built using Dagger 2 for dependency injection, Room for local data storage, and Rx Android for reactive programming, the app ensures efficient data handling and a smooth user interface. One of its standout features is its back-end server, powered by Django, which not only provides API services but also manages user data, including subscriptions. This combination of front-end and back-end technologies makes "ThinkAwayInfoApp" a comprehensive solution for information management and delivery.`,
+      'https://opengraph.githubassets.com/0/Hasnainzxc/AltServer-Automation',
+    website: 'https://github.com/Hasnainzxc/AltServer-Automation',
+    description: `AltServer Automation is a streamlined solution designed to automate the AltServer sideloading process for iOS devices. This project simplifies the often complex and manual task of sideloading IPA files onto iOS devices, making it more accessible for developers and power users. Built with automation and reliability in mind, it reduces the friction associated with iOS app distribution outside the App Store ecosystem.`,
     shortDescription:
-      'An Android app with Dagger 2, Room, Rx Android, and a Django-powered back-end server.',
-    repository: 'https://github.com/SageTheThird/ThinkAwayInfoApp',
+      'Automated solution for AltServer sideloading process for iOS devices.',
+    repository: 'https://github.com/Hasnainzxc/AltServer-Automation',
   },
 ];

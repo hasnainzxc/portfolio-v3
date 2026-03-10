@@ -3,7 +3,7 @@ const siteMetadata = {
   author: 'Hasnain',
   headerTitle: 'Hasnain',
   description:
-    'A software engineer who values learning and growing with people, teams, and technologies.',
+    'A software engineer focused on building automation platforms, AI-driven tools, and scalable web systems that turn unstructured data into efficient human and machine-interactable systems.',
   language: 'en-us',
   theme: 'system', // system, dark or light
   siteUrl: 'Hasnainzxc.co',
@@ -11,7 +11,7 @@ const siteMetadata = {
   siteLogo: '/static/images/logo.png',
   image: '/static/avatar.jpg',
   socialBanner: '/static/banner.png',
-  email: 'hasnainzxc.netlify.app',
+  email: 'hasnainzxc1@gmail.com',
   github: 'https://github.com/hasnainzxc',
   twitter: 'https://twitter.com/hasnainzxc',
   facebook: 'https://facebook.com',

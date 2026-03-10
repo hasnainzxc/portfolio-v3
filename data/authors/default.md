@@ -4,17 +4,17 @@ shortname: Heyzee
 avatar: /static/avatar.jpg
 occupation: Full-Stack Software Engineer
 company: Darkblock
-resume: /static/HasnainResume2023.pdf
-email: hasnainzxc@icloud.com
+resume: /static/HasnainResume2026.pdf
+email: hasnainzxc1@gmail.com
 twitter: https://twitter.com/hasnainzxc
 linkedin: https://www.linkedin.com/in/hasnainzxc
 github: https://github.com/hasnainzxc
 ---
 
-Hello world! I&apos;m a software craftsman and self-proclaimed digital artist. Give me some coffee, a line of code, and watch as I sculpt it into a digital masterpiece.
+I'm a full-stack software engineer focused on building automation platforms, AI-driven tools, and scalable web applications.
 
-I&apos;ve spent the last four years diving head-first into everything from web development to blockchain tech. I&apos;ve even managed to put my thoughts into words, sharing my journey and what I&apos;ve learned along the way through tech writing.
+My work sits at the intersection of modern web development, data pipelines, and AI integrations—turning messy, unstructured data into systems that both humans and machines can interact with efficiently.
 
-In my downtime, I love venturing into the great outdoors, immersing myself in the intricacies of fictional worlds, and gearing up for adrenaline-packed sessions of Apex Legends. I&apos;m an avid reader with a penchant for captivating tales that stretch the imagination and a competitive gamer always ready for the next match.
+Recently, I've been particularly interested in systems that combine scraping pipelines, structured data extraction, and LLM integrations to power automation and intelligent software platforms.
 
-So, if you&apos;re looking for a developer with an insatiable curiosity and a knack for problem-solving, feel free to drop me a line. Let&apos;s create something amazing together.
+Outside of coding I enjoy exploring the outdoors, reading speculative fiction, and occasionally getting overly competitive in Apex Legends.

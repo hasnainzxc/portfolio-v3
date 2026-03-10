@@ -11,6 +11,7 @@ import {
   TestingCiCDStack,
   MonitoringStack,
   ProgramsAndToolsStack,
+  AIMLStack,
 } from 'config/stack';
 import Image from 'next/image';
 import { ReactNode } from 'react';
@@ -72,6 +73,11 @@ export default function AuthorLayout({ children, frontMatter }: Props) {
               <h2 className='mb-4 mt-8 text-2xl font-semibold dark:text-white'>
                 Skills
               </h2>
+
+              <h4 className='mb-2 mt-4 text-xl font-semibold dark:text-white'>
+                AI & Machine Learning
+              </h4>
+              <StackList stack={AIMLStack} />
 
               <h4 className='mb-2 mt-4 text-xl font-semibold dark:text-white'>
                 Languages

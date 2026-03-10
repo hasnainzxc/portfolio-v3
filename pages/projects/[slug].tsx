@@ -159,8 +159,11 @@ export default function Project({
           hideScrollbars={false}
         >
           {React.Children.toArray(
-            screenshots.map(id =>
-              renderScreenShotList(GOOGLE_DRIVE_BASE_URL + id),
+            screenshots.map(screenshot =>
+              // Check if screenshot is a full URL or relative path
+              screenshot.startsWith('http') || screenshot.startsWith('/')
+                ? renderScreenShotList(screenshot)
+                : renderScreenShotList(GOOGLE_DRIVE_BASE_URL + screenshot),
             ),
           )}
         </ScrollContainer>

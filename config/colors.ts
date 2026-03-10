@@ -21,6 +21,24 @@ export const Colors = {
   gatsby: '#663399',
   nextjs: '#000000',
 
+  // AI/ML Technologies
+  openai: '#19C47D',
+  googleai: '#4285F4',
+  gemini: '#4285F4',
+  vertexai: '#4285F4',
+  huggingface: '#FFD21E',
+  langchain: '#19C47D',
+  llamaindex: '#19C47D',
+  transformers: '#FF6B35',
+  pytorch: '#EE4C2C',
+  tensorflow: '#FF6F00',
+  scikitlearn: '#F7931E',
+  pandas: '#150458',
+  numpy: '#013243',
+  alibabacloud: '#FF6A00',
+  openrouter: '#FF6A00',
+  fastapi: '#009688',
+
   // Mobile Development
   androidsdk: '#3DDC84',
   iossdk: '#64D1FF',

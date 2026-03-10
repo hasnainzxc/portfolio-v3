@@ -14,13 +14,12 @@ export enum Stack {
   html,
   yaml,
   xml,
- 
- // CMS Platforms
+
+  // CMS Platforms
   shopify,
   shopifycli,
   Wordpress,
   woocommerce, // Added WooCommerce
-  
 
   // Web Development
   nodejs,
@@ -29,7 +28,7 @@ export enum Stack {
   mongodb,
   gatsby,
   nextjs,
-
+  fastapi,
 
   // Mobile Development
   androidsdk,
@@ -88,6 +87,23 @@ export enum Stack {
   jira,
   msoffice,
   zaplin,
+
+  // AI/ML Technologies
+  openai,
+  googleai,
+  gemini,
+  vertexai,
+  huggingface,
+  langchain,
+  llamaindex,
+  transformers,
+  pytorch,
+  tensorflow,
+  scikitlearn,
+  pandas,
+  numpy,
+  alibabacloud,
+  openrouter,
 }
 
 // export const WorkStack = [
@@ -130,6 +146,7 @@ export const WebDevelopmentStack = [
   Stack.mongodb,
   Stack.gatsby,
   Stack.nextjs,
+  Stack.fastapi,
 ];
 export const MobileDevelopmentStack = [
   Stack.androidsdk,
@@ -190,6 +207,24 @@ export const ProgramsAndToolsStack = [
   Stack.jira,
   Stack.msoffice,
   Stack.zaplin,
+];
+
+export const AIMLStack = [
+  Stack.openai,
+  Stack.googleai,
+  Stack.gemini,
+  Stack.vertexai,
+  Stack.huggingface,
+  Stack.langchain,
+  Stack.llamaindex,
+  Stack.transformers,
+  Stack.pytorch,
+  Stack.tensorflow,
+  Stack.scikitlearn,
+  Stack.pandas,
+  Stack.numpy,
+  Stack.alibabacloud,
+  Stack.openrouter,
 ];
 
 type StackInfoMap = {
@@ -258,11 +293,11 @@ export const StackInfo: Record<Stack, StackInfoMap> = {
   },
   [Stack.shopify]: {
     value: 'shopify',
-    color: Colors.nodejs
+    color: Colors.nodejs,
   },
   [Stack.shopifycli]: {
     value: 'shopifycli',
-    color: Colors.nodejs
+    color: Colors.nodejs,
   },
   [Stack.Wordpress]: {
     value: 'Wordpress',
@@ -287,6 +322,75 @@ export const StackInfo: Record<Stack, StackInfoMap> = {
   [Stack.nextjs]: {
     value: 'Next.js',
     color: Colors.nextjs,
+  },
+  [Stack.fastapi]: {
+    value: 'FastAPI',
+    color: Colors.fastapi,
+  },
+  // AI/ML Technologies
+  [Stack.openai]: {
+    value: 'OpenAI',
+    color: Colors.openai,
+  },
+  [Stack.googleai]: {
+    value: 'Google AI',
+    color: Colors.googleai,
+  },
+  [Stack.gemini]: {
+    value: 'Gemini',
+    color: Colors.gemini,
+  },
+  [Stack.vertexai]: {
+    value: 'Vertex AI',
+    color: Colors.vertexai,
+  },
+  [Stack.huggingface]: {
+    value: 'Hugging Face',
+    color: Colors.huggingface,
+  },
+  [Stack.langchain]: {
+    value: 'LangChain',
+    color: Colors.langchain,
+  },
+  [Stack.llamaindex]: {
+    value: 'LlamaIndex',
+    color: Colors.llamaindex,
+  },
+  [Stack.transformers]: {
+    value: 'Transformers',
+    color: Colors.transformers,
+  },
+  [Stack.pytorch]: {
+    value: 'PyTorch',
+    color: Colors.pytorch,
+  },
+  [Stack.tensorflow]: {
+    value: 'TensorFlow',
+    color: Colors.tensorflow,
+  },
+  [Stack.scikitlearn]: {
+    value: 'Scikit-learn',
+    color: Colors.scikitlearn,
+  },
+  [Stack.pandas]: {
+    value: 'Pandas',
+    color: Colors.pandas,
+  },
+  [Stack.numpy]: {
+    value: 'NumPy',
+    color: Colors.numpy,
+  },
+  [Stack.alibabacloud]: {
+    value: 'Alibaba Cloud',
+    color: Colors.alibabacloud,
+  },
+  [Stack.openrouter]: {
+    value: 'OpenRouter',
+    color: Colors.openrouter,
+  },
+  [Stack.fastapi]: {
+    value: 'FastAPI',
+    color: Colors.fastapi,
   },
   // Mobile Development
   [Stack.androidsdk]: {

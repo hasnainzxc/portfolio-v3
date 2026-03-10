@@ -18,6 +18,6 @@ export const contact: Contact = {
   links: {
     github: 'https://github.com/hasnainzxc',
     linkedin: 'https://linkedin.com/in/hasnainzxc',
-    email: 'mailto:hasnainzxc@icloud.com',
+    email: 'mailto:hasnainzxc1@gmail.com',
   },
 };
