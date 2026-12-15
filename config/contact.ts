@@ -14,7 +14,7 @@ export interface Contact {
 export const contact: Contact = {
   twitter: '@hasnainzxc',
   site: 'hasnainzxc.co',
-  calendly: 'https://calendly.com/hasnainzxc/hello',
+  calendly: 'https://calendly.com/hasnainzxc1/new-meeting',
   links: {
     github: 'https://github.com/hasnainzxc',
     linkedin: 'https://linkedin.com/in/hasnainzxc',
