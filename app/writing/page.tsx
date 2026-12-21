@@ -11,15 +11,18 @@ export const metadata: Metadata = {
 };
 
 export default function WritingPage() {
-  const posts = getPosts().map(({ slug, title, date, summary, tags, readingTime, permalink }) => ({
-    slug,
-    title,
-    date,
-    summary,
-    tags,
-    readingTime,
-    permalink,
-  }));
+  const posts = getPosts().map(
+    ({ slug, title, date, summary, tags, readingTime, permalink, cover }) => ({
+      slug,
+      title,
+      date,
+      summary,
+      tags,
+      readingTime,
+      permalink,
+      cover,
+    }),
+  );
   const tags = [...new Set(posts.flatMap((p) => p.tags))].sort();
 
   return (

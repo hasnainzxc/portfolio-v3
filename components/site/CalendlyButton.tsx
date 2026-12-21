@@ -1,10 +1,10 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 
 import { buttonClasses, type ButtonSize, type ButtonVariant } from '@/components/ui/Button';
 import { profile } from '@/content/profile';
-import { openCalendly } from '@/lib/calendly';
+import { bindCalendlyWarmup, openCalendly } from '@/lib/calendly';
 
 /** Real link (works without JS); with JS opens the themed Calendly popup. */
 export function CalendlyButton({
@@ -18,6 +18,7 @@ export function CalendlyButton({
   size?: ButtonSize;
   className?: string;
 }) {
+  useEffect(() => bindCalendlyWarmup(), []);
   return (
     <a
       href={profile.calendly}

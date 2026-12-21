@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { projectTransitionName } from '@/lib/transitions';
 
-import { LabTile } from './LabList';
+import { LabThumb } from './LabList';
 import { ProjectThumb } from './ProjectThumb';
 import { StackChips } from './StackChips';
 import type { ProjectSummary } from './summary';
@@ -30,7 +30,11 @@ export function ProjectRows({
             className="group flex flex-col gap-5 p-4 transition-colors duration-200 hover:bg-surface-2/60 sm:p-5 md:grid md:grid-cols-[minmax(0,1fr)_18rem] md:items-center md:gap-10 md:p-6 lg:grid-cols-[minmax(0,1fr)_20rem]"
           >
             {p.kind === 'lab' ? (
-              <LabTile p={p} className="md:order-2" />
+              <LabThumb
+                p={p}
+                sizes="(min-width: 1024px) 320px, (min-width: 768px) 288px, calc(100vw - 72px)"
+                className="md:order-2"
+              />
             ) : (
               <ProjectThumb
                 title={p.title}

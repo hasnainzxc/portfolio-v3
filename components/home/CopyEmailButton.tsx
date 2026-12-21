@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { Button, type ButtonVariant } from '@/components/ui/Button';
+import { CopyCheckIcon } from '@/components/ui/CopyCheckIcon';
 import { profile } from '@/content/profile';
 
 /** Copies profile.email; announces "Copied" via a polite live region. Falls back to mailto. */
@@ -33,7 +34,8 @@ export function CopyEmailButton({
   return (
     <span className="relative inline-flex">
       <Button variant={variant} onClick={copy} className={className}>
-        <span className="font-mono text-xs">{state === 'copied' ? 'copied ✓' : profile.email}</span>
+        <CopyCheckIcon copied={state === 'copied'} />
+        <span className="font-mono text-xs">{profile.email}</span>
       </Button>
       <span
         role="status"

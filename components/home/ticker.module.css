@@ -1,6 +1,8 @@
-/* Stack ticker — component-scoped. ~40s loop, edge-fade, pausable; static list under reduced motion. */
+/* Stack ticker — component-scoped. ~40s loop, edge-fade, pausable; static grid under reduced motion. */
 .viewport {
   overflow: hidden;
+  /* room for the hover tooltip under each logo */
+  padding-block: 0.75rem 1.5rem;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
@@ -19,10 +21,34 @@
   flex-shrink: 0;
   align-items: center;
 }
-.item::after {
-  content: '·';
-  padding-inline: 1rem;
-  opacity: 0.6;
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .item {
+    padding-inline: 1.75rem;
+  }
+}
+.tip {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  color: var(--fg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+.item:hover .tip {
+  opacity: 1;
 }
 @keyframes ticker {
   to {
@@ -42,13 +68,11 @@
   .list {
     flex-shrink: 1;
     flex-wrap: wrap;
-    row-gap: 0.25rem;
+    justify-content: center;
+    row-gap: 1.75rem;
   }
   .dup,
   .toggle {
     display: none;
-  }
-  .item:last-child::after {
-    content: none;
   }
 }

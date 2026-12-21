@@ -65,15 +65,18 @@ export function Figure({
   caption,
   width,
   height,
+  wide = false,
 }: {
   src: string;
   alt: string;
   caption?: ReactNode;
   width?: number | string;
   height?: number | string;
+  /** Break out wider than the text column (writing posts, ≥1024px). */
+  wide?: boolean;
 }) {
   return (
-    <figure className="prose-figure">
+    <figure className={cn('prose-figure', wide && 'wide')}>
       {/* eslint-disable-next-line @next/next/no-img-element -- MDX images have no known intrinsic size */}
       <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
       {caption && <figcaption>{caption}</figcaption>}
@@ -86,7 +89,7 @@ function Img({ src, alt, title, width, height }: ComponentPropsWithoutRef<'img'>
   if (alt === undefined) {
     throw new Error(`MDX image "${src}" is missing alt text.`);
   }
-  return <Figure src={src} alt={alt} caption={title} width={width} height={height} />;
+  return <Figure src={src} alt={alt} caption={title} width={width} height={height} wide />;
 }
 
 /** True if an MDX image (rendered as <figure>) sits anywhere inside these children. */

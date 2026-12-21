@@ -9,3 +9,4 @@ export * from './Section';
 export * from './StatusDot';
 export * from './ReadingProgress';
 export * from './CopyCheckIcon';
+export * from './TechLogo';

@@ -90,3 +90,27 @@ export function openCalendly(): void {
       window.open(profile.calendly, '_blank', 'noopener,noreferrer');
     });
 }
+
+/** Fire-and-forget: pulls widget.js + css into cache ahead of a click. Never throws. */
+export function warmCalendly(): void {
+  loadCalendly().catch(() => {});
+}
+
+let warmupBound = false;
+
+/**
+ * Delegated warm-up: the first pointerenter/focus/touchstart on a Calendly trigger or the
+ * Contact nav link starts the script + css download before the click.
+ */
+export function bindCalendlyWarmup(): void {
+  if (warmupBound || typeof document === 'undefined') return;
+  warmupBound = true;
+  const sel = `a[href="${profile.calendly}"], a[href="/contact"]`;
+  const handler = (e: Event) => {
+    const t = e.target;
+    if (t instanceof Element && t.closest(sel)) warmCalendly();
+  };
+  for (const type of ['pointerover', 'focusin', 'touchstart'] as const) {
+    document.addEventListener(type, handler, { passive: true, capture: true });
+  }
+}

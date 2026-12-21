@@ -194,3 +194,49 @@ Spec: `docs/DESIGN_V2.md` incl. **Revision 2** (terracotta on warm paper, serif-
 - Refraction works in Chromium only (progressive enhancement). WebKit and Firefox get blur + saturate glass. Under reduced transparency or more contrast, glass becomes opaque.
 - `content/tech.ts` still holds Android's brand colour `#3DDC84` as data. No UI renders tech colours.
 - Instrument Serif is fetched at build time by `next/font/google` and self-hosted afterwards (CSP unchanged).
+
+## Revision 3 — Agent G (site-wide polish)
+
+Spec: `docs/DESIGN_V2.md` → Revision 3, items 5–8. Not committed.
+
+### What changed
+- **Page transitions (5):** Next 16.5 removed `experimental.viewTransition` (it's on by default in the App Router), so `next.config.ts` is unchanged. A new `app/template.tsx` wraps each page in React `<ViewTransition enter="page-enter" exit="page-exit" default="none">`, which gives a 140ms fade-out and a 200ms fade-in; the header and footer stay put. `lib/transitions.ts` exports `projectTransitionName(slug)`. `ProjectThumb` (in ProjectRows on home and /work) and the case-study `BrowserFrame` image use the same name with `share="morph"`, so the thumbnail morphs into the hero over 320ms. Under reduced motion every `::view-transition-*` animation is set to `none`. Browsers without View Transitions swap pages instantly. Browser back/forward doesn't animate (React skips popstate).
+- **Case-study upgrade (6):** the hero image now sits under the title. From 1024px the page has two columns: a sticky sidebar (meta in one column, live/repo links, compact stack groups) and a content column (outcomes, MDX, gallery). On smaller screens it's a meta strip, then the content, then the stack. A 2px accent reading-progress hairline (`components/ui/ReadingProgress`) uses `animation-timeline: scroll(root)`. It's hidden where that isn't supported and under reduced motion, and it's also on posts. New MDX `<Architecture nodes edges label frame />` (`components/mdx/Architecture.tsx`, styles in `prose.css`) is a single `role="img"`: vertical below 1024px, horizontal above. It's added to `content/projects/autoapply.mdx` under `## Architecture` and uses only facts from that file (Next.js → FastAPI → LLM pipeline (LangChain · LlamaIndex · Gemini · OpenRouter) → MongoDB, inside a Docker frame).
+- **Micro-interactions (7):** a `link-draw` utility draws a terracotta underline in from the left. It's used on ExternalLink, the Button `link` variant, breadcrumbs and prose links (prose links keep a faint static underline so they're still distinguishable without colour). Buttons use `active:translate-y-px` and a smaller shadow when pressed; primary buttons get a stronger glow on hover. `CopyCheckIcon` (`components/ui`) morphs the copy icon into a check mark and is used on the contact copy-email button and code-block copy buttons. `.reveal` lifts list items as they scroll into view (`animation-timeline: view()` behind `@supports`; transform only, so contrast is never affected). It's on the client cards, gallery, outcomes and stack rows. Everything is ≤300ms; under reduced motion it's instant or static.
+- **Dark "warm night paper" (8):** bg `#100E0D`, surface `#191614`, surface-2 `#201C19`, fg `#EFE8DF` (≥13.9:1), muted `#A89E93` (≥6.4:1), accent `#E8845A` (≥6.3:1; button text on accent 7.2:1). Warmer glass and highlight; ember, umber and dusk-rose blobs. The hero serif phrase gets a `--accent-glow` text-shadow in dark only. `lib/palette.ts` was updated (Calendly/OG).
+- Edits outside G's own area: `components/work/ProjectRows.tsx` (passes `transitionName`, at F's request), `components/contact/CopyEmail.tsx` (check-mark icon).
+
+### Results
+- `npm run lint` ✓ · `npm run typecheck` ✓.
+- Playwright (smoke + a11y + visual, 4 viewports × both themes): **240 passed, 0 failed, 28 skipped**. axe colour-contrast is blocking and passes on all 9 routes in both themes.
+- Lighthouse CI (mobile, median of 3): `/` 100/100/100/100, LCP 1.06s · `/work/autoapply` 100/100/100/100, LCP 1.06s · `/writing/security-keys` 99/100/100/100, LCP 1.96s. CLS 0 everywhere. All assertions pass.
+- Checked on the production build: navigating /work → /work/autoapply → /about starts a view transition each time, with no console errors.
+- Screenshots: `test-results/screens/rev3/G-case-desktop-light.png`, `G-case-desktop-dark.png`, `G-case-mobile-light.png`, `G-home-desktop-dark.png`, `G-post-dark.png`.
+
+### Caveats
+- The view-transition morph runs in Chromium and recent Safari/Firefox. It only plays when the destination is prefetched, which `<Link>` does in production.
+- Scroll-driven reading progress and reveal are Chromium/Safari 26+ only. Elsewhere there's no progress bar and items are simply visible.
+- `CopyEmailButton` (components/home, used in the footer) still uses the text "copied ✓". To get the icon morph there too, swap in `<CopyCheckIcon copied={state === 'copied'} />`.
+
+---
+## Revision 4 (Agent I): Writing + Calendly speed + final QA
+
+### Built
+- **Post page, Medium-style:** Newsreader reading serif (`--font-reading`, loaded in `app/writing/layout.tsx` so it stays off other pages). Body is 20px/1.7 on desktop and 18px on mobile, in a 680px column. Header is tags, then a 44-56px Geist title, a serif subtitle and a byline (avatar, Hasnain, Follow link to /about, date, read time, copy-link button with live region). Also: a drop cap on desktop, 26px h2s, serif-italic blockquotes, wide figures, a 1040px cover, a TOC rail at 1280px and up (collapsed `<details>` below that), an author card (bio from `profile.positioning`), and "More from Hasnain" cards.
+- **Writing index:** a featured latest card, then rows with the cover thumbnail on the right and hairline dividers.
+- **Calendly:** preconnect and dns-prefetch hints in `app/layout.tsx`. A delegated warm-up on hover, focus or touch of any Calendly button or the /contact link loads widget.js and the css early. /contact renders Calendly's own iframe immediately (themed, `loading=eager`, no IntersectionObserver, no widget.js wait), with a skeleton that mimics Calendly's layout and the 8s fallback link kept. widget.js is warmed on idle for the popup buttons.
+
+### Results
+- Lint and typecheck pass. `npm run typecheck` showed errors only in the stale `.next/dev/types/validator.ts`, and none after a rebuild.
+- Playwright: **266 passed, 0 failed, 30 skipped** (4 viewports, both themes, axe colour-contrast blocking). 9 new tests: writing structure, Calendly hints, hover warm-up, eager iframe.
+- Lighthouse CI (median of 3), all assertions pass:
+
+| URL | Perf | A11y | BP | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| / | 100 | 100 | 100 | 100 | 1.21s | 0 | 49ms |
+| /work/autoapply | 100 | 100 | 100 | 100 | 1.06s | 0 | 53ms |
+| /writing/security-keys | 100 | 100 | 100 | 100 | 1.06s | 0 | 48ms |
+
+- **Calendly time to iframe loaded on /contact** (cold context, local prod server, 3 runs): after 3.87 / 3.52 / 3.66s (avg 3.7s). Before, approximated by the old flow of page load, then widget.js, then `initInlineWidget`: 4.01 / 4.03 / 5.59s (avg 4.5s). That is roughly 0.8s faster and more consistent. The "before" figure is a reconstruction of the old flow, not the old build. The iframe's own content can't be cached by us, so most of the remaining time is Calendly's server.
+- Fixes in other agents' files: `components/work/LabList.tsx` (title link `min-h-11` on mobile, a tap-target failure on /work).
+- Screenshots: `test-results/screens/rev4/I-post-desktop-light.png`, `I-post-desktop-light-full.png`, `I-post-desktop-dark.png`, `I-post-mobile-light.png`, `I-writing-index-desktop-light.png`, `I-contact-desktop-light.png`.

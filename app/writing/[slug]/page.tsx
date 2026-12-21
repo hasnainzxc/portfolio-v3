@@ -5,10 +5,15 @@ import { notFound } from 'next/navigation';
 
 import { MDXContent } from '@/components/mdx/MDXContent';
 import { mdxComponents } from '@/components/mdx/components';
-import { Chip, Container, Heading, ReadingProgress } from '@/components/ui';
+import { Chip, Container, ReadingProgress } from '@/components/ui';
+import { AuthorCard, Avatar } from '@/components/writing/AuthorCard';
+import { MorePosts } from '@/components/writing/MorePosts';
+import { ShareButton } from '@/components/writing/ShareButton';
+import { profile } from '@/content/profile';
 import { getPost, getPosts } from '@/lib/content';
 import { formatDate } from '@/lib/format';
 import { blogPostingJsonLd, JsonLd } from '@/lib/jsonld';
+import { SITE_URL } from '@/lib/site';
 
 type Params = { slug: string };
 type TocItem = { title: string; url: string; items?: TocItem[] };
@@ -70,24 +75,21 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   const older = idx < posts.length - 1 ? posts[idx + 1] : undefined;
   const toc = post.toc as TocItem[];
 
+  const more = posts.filter((p) => p.slug !== slug).slice(0, 3);
+  const url = `${SITE_URL}${post.permalink}`;
+
   return (
     <Container className="py-section md:py-section-lg">
       <ReadingProgress />
       <JsonLd data={blogPostingJsonLd(post)} />
-      <p className="mb-6 font-mono text-sm text-muted">
+      <p className="mx-auto mb-8 max-w-[680px] font-mono text-sm text-muted">
         <Link href="/writing" className="link-draw hover:text-fg">
           writing
         </Link>{' '}
         / {post.slug}
       </p>
-      <header className="max-w-3xl">
-        <Heading level={1} size="xl">
-          {post.title}
-        </Heading>
-        <p className="mt-4 font-mono text-xs text-muted">
-          <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingTime} min read
-        </p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
+      <header className="mx-auto max-w-[680px]">
+        <div className="flex flex-wrap gap-1.5">
           {post.tags.map((t) => (
             <Link
               key={t}
@@ -98,26 +100,62 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             </Link>
           ))}
         </div>
+        <h1 className="mt-2 text-[2.25rem] leading-[1.08] font-bold tracking-[-0.035em] text-balance text-fg sm:text-[2.75rem] md:text-[3.5rem]">
+          {post.title}
+        </h1>
+        <p
+          className="mt-5 text-xl leading-snug text-muted md:text-[1.375rem]"
+          style={{ fontFamily: 'var(--font-reading), ui-serif, Georgia, serif' }}
+        >
+          {post.summary}
+        </p>
+        <div
+          data-testid="byline"
+          className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-y border-border py-4"
+        >
+          <div className="flex items-center gap-3">
+            <Avatar size={44} />
+            <div className="text-sm leading-tight">
+              <p className="flex items-center gap-2">
+                <span className="font-semibold">{profile.displayName}</span>
+                <span aria-hidden="true" className="text-muted">
+                  ·
+                </span>
+                <Link
+                  href="/about"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center link-draw text-accent"
+                >
+                  Follow
+                </Link>
+              </p>
+              <p className="mt-1 font-mono text-xs text-muted">
+                <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingTime} min
+                read
+              </p>
+            </div>
+          </div>
+          <ShareButton url={url} />
+        </div>
       </header>
 
       {post.cover && (
-        <div className="relative mt-10 aspect-[16/9] max-w-2xl overflow-hidden rounded-card border border-border bg-surface-2 shadow-card">
+        <figure className="relative mx-auto mt-10 aspect-[16/9] max-w-[1040px] overflow-hidden rounded-2xl border border-border bg-surface-2 shadow-card">
           <Image
             src={post.cover}
             alt={`Cover image for ${post.title}`}
             fill
             priority
             fetchPriority="high"
-            sizes="(min-width: 768px) 672px, calc(100vw - 40px)"
+            sizes="(min-width: 1120px) 1040px, calc(100vw - 40px)"
             className="object-cover"
           />
-        </div>
+        </figure>
       )}
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
-        <div className="min-w-0">
-          {toc.length > 0 && (
-            <details className="mb-8 rounded-card border border-border bg-surface p-4 lg:hidden">
+      <div className="relative mx-auto mt-12 max-w-[680px]">
+        {toc.length > 0 && (
+          <>
+            <details className="mb-8 rounded-card border border-border bg-surface p-4 xl:hidden">
               <summary className="flex min-h-11 cursor-pointer items-center font-mono text-sm">
                 On this page
               </summary>
@@ -125,31 +163,38 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                 <Toc items={toc} />
               </nav>
             </details>
-          )}
-          <article className="prose-site">
-            <MDXContent code={post.body} components={mdxComponents} />
-          </article>
-          {post.canonicalUrl && (
-            <p className="mt-10 text-sm text-muted">
-              Originally published at{' '}
-              <a href={post.canonicalUrl} className="underline" rel="canonical noopener noreferrer">
-                {new URL(post.canonicalUrl).hostname}
-              </a>
-              .
-            </p>
-          )}
-        </div>
-        {toc.length > 0 && (
-          <aside className="hidden lg:block">
-            <nav aria-label="Table of contents" className="sticky top-24">
-              <p className="mb-3 eyebrow">{'// on this page'}</p>
-              <Toc items={toc} />
-            </nav>
-          </aside>
+            <aside className="absolute top-0 right-full bottom-0 mr-6 hidden w-44 xl:block">
+              <nav aria-label="Table of contents" className="sticky top-24">
+                <p className="mb-3 eyebrow">{'// on this page'}</p>
+                <Toc items={toc} />
+              </nav>
+            </aside>
+          </>
+        )}
+        <article className="prose-site prose-reading">
+          <MDXContent code={post.body} components={mdxComponents} />
+        </article>
+        {post.canonicalUrl && (
+          <p className="mt-10 text-sm text-muted">
+            Originally published at{' '}
+            <a href={post.canonicalUrl} className="underline" rel="canonical noopener noreferrer">
+              {new URL(post.canonicalUrl).hostname}
+            </a>
+            .
+          </p>
         )}
       </div>
 
-      <nav aria-label="More posts" className="mt-16 grid max-w-3xl gap-4 sm:grid-cols-2">
+      <div className="mx-auto mt-16 max-w-[680px]">
+        <AuthorCard />
+      </div>
+
+      <MorePosts posts={more} />
+
+      <nav
+        aria-label="More posts"
+        className="mx-auto mt-12 grid max-w-[1040px] gap-4 sm:grid-cols-2"
+      >
         {older ? (
           <Link
             href={older.permalink}

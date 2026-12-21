@@ -304,3 +304,107 @@
     transform: rotate(-90deg);
   }
 }
+
+/* ---------- Writing: Medium-grade reading mode (.prose-site.prose-reading) ---------- */
+.prose-site.prose-reading {
+  max-width: 680px;
+  margin-inline: auto;
+  font-family: var(--font-reading), ui-serif, Georgia, serif;
+  font-size: 1.125rem; /* 18px mobile */
+  line-height: 1.7;
+  text-wrap: pretty;
+  hanging-punctuation: first last;
+}
+@media (min-width: 768px) {
+  .prose-site.prose-reading {
+    font-size: 1.25rem; /* 20px */
+  }
+}
+.prose-reading > * + * {
+  margin-top: 1.4em;
+}
+.prose-reading p,
+.prose-reading .prose-p,
+.prose-reading li {
+  color: var(--fg);
+}
+.prose-reading .prose-heading {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.625rem; /* 26px */
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-top: 2.4em;
+  margin-bottom: -0.2em;
+  text-wrap: balance;
+}
+.prose-reading h3.prose-heading {
+  font-size: 1.3125rem;
+  margin-top: 2em;
+}
+.prose-reading h4.prose-heading {
+  font-size: 1.0625rem;
+}
+.prose-reading ul,
+.prose-reading ol {
+  padding-left: 1.5em;
+}
+.prose-reading li + li {
+  margin-top: 0.7em;
+}
+.prose-reading blockquote {
+  border-left: 3px solid var(--fg);
+  padding-left: 1.25rem;
+  font-style: italic;
+  font-size: 1.5rem; /* 24px */
+  line-height: 1.5;
+  color: var(--fg);
+  margin-block: 2em;
+}
+.prose-reading blockquote p {
+  color: inherit;
+}
+.prose-reading a:not(.heading-anchor) {
+  text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  text-decoration-thickness: 1.5px;
+}
+.prose-reading pre,
+.prose-reading :not(pre) > code,
+.prose-reading .arch,
+.prose-reading .prose-callout,
+.prose-reading .prose-table {
+  font-family: var(--font-mono);
+}
+.prose-reading .prose-callout > div,
+.prose-reading .prose-table,
+.prose-reading .arch {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
+/* Figures break out wider than the text column on large screens. */
+.prose-reading .prose-figure img {
+  border-radius: 12px;
+  width: 100%;
+}
+.prose-reading .prose-figure figcaption {
+  font-family: var(--font-sans);
+  text-align: center;
+}
+@media (min-width: 1024px) {
+  .prose-reading .prose-figure.wide {
+    width: min(960px, calc(100vw - 6rem));
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+}
+/* Drop cap — desktop only, first prose paragraph. */
+@media (min-width: 1024px) {
+  .prose-reading > p:first-of-type::first-letter {
+    float: left;
+    font-family: var(--font-instrument-serif), ui-serif, Georgia, serif;
+    font-size: 4.9em;
+    line-height: 0.78;
+    padding: 0.06em 0.1em 0 0;
+    color: var(--accent);
+  }
+}

@@ -18,15 +18,15 @@ export default function HomePage() {
       <JsonLd data={personJsonLd()} />
       <Hero />
       <StackTicker />
+      <Marginalia note="fig. 1 — now">
+        <NowBlock />
+      </Marginalia>
       <Stats />
-      <Marginalia note="fig. 1 — selected work">
+      <Marginalia note="fig. 2 — selected work">
         <SelectedWork />
       </Marginalia>
-      <Marginalia note={experience.length ? `fig. 2 — est. ${firstYear}` : 'fig. 2 — experience'}>
+      <Marginalia note={experience.length ? `fig. 3 — est. ${firstYear}` : 'fig. 3 — experience'}>
         <ExperienceList />
-      </Marginalia>
-      <Marginalia note="fig. 3 — now">
-        <NowBlock />
       </Marginalia>
       <Marginalia note="fig. 4 — writing">
         <LatestWriting />

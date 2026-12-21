@@ -230,12 +230,37 @@ test.describe('calendly', () => {
     expect(errors.filter((e) => !/calendly/i.test(e))).toEqual([]);
   });
 
-  test('/contact inline widget appears after scrolling', async ({ page }) => {
+  test('/contact inline iframe renders immediately, themed, no scrolling needed', async ({
+    page,
+  }) => {
     await cspViolations(page);
-    await page.goto('/contact', { waitUntil: 'networkidle' });
-    await page.mouse.wheel(0, 3000);
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await expect(page.locator('iframe[src*="calendly.com"]')).toBeAttached({ timeout: 15_000 });
+    await page.goto('/contact', { waitUntil: 'domcontentloaded' });
+    const frame = page.locator('iframe[src*="calendly.com"]');
+    await expect(frame).toBeAttached({ timeout: 15_000 });
+    const src = (await frame.getAttribute('src')) ?? '';
+    expect(src).toContain('embed_type=Inline');
+    expect(src).toContain('primary_color=');
+    expect(await frame.getAttribute('loading')).toBe('eager');
+    await page.waitForLoadState('networkidle');
     expect(await readCsp(page)).toEqual([]);
+  });
+
+  test('preconnect / dns-prefetch hints for Calendly are in <head>', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    for (const rel of ['preconnect', 'dns-prefetch']) {
+      for (const host of ['https://calendly.com', 'https://assets.calendly.com']) {
+        await expect(page.locator(`head link[rel="${rel}"][href="${host}"]`)).toHaveCount(1);
+      }
+    }
+  });
+
+  test('hovering a Calendly button warms widget.js', async ({ page }, info) => {
+    test.skip(isMobileProject(info.project.name), 'hover — desktop/tablet');
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const req = page.waitForRequest(/assets\.calendly\.com\/assets\/external\/widget\.js/, {
+      timeout: 10_000,
+    });
+    await page.getByRole('link', { name: 'Book a call' }).first().hover();
+    await req;
   });
 });

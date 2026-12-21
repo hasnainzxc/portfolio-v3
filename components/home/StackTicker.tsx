@@ -1,19 +1,16 @@
+import { toLogoData } from '@/components/ui/TechLogo';
 import { Container } from '@/components/ui/Container';
-import { techLabel, type TechId } from '@/content/tech';
-import { getProjects } from '@/lib/content';
+import { logos } from '@/content/logos';
 
 import { Ticker } from './Ticker';
 
-/** Slow marquee of tech used across published projects (frontmatter stack ids only). */
+/** Slow marquee of brand logos (content/logos.ts order — AI first). */
 export function StackTicker() {
-  const ids = new Set<TechId>();
-  for (const p of getProjects()) for (const g of p.stack) for (const id of g.items) ids.add(id);
-  const items = [...ids].map((id) => techLabel(id));
-  if (items.length === 0) return null;
+  if (logos.length === 0) return null;
   return (
     <section aria-label="Stack" className="border-y border-border bg-surface/40">
-      <Container className="py-3 font-mono text-xs text-muted sm:text-sm">
-        <Ticker items={items} />
+      <Container className="py-2 text-muted">
+        <Ticker items={logos.map(toLogoData)} />
       </Container>
     </section>
   );

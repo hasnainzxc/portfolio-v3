@@ -21,10 +21,7 @@ export function ExternalLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={cn(
-        'link-draw inline-flex items-center gap-0.5 hover:text-accent',
-        className,
-      )}
+      className={cn('inline-flex items-center gap-0.5 link-draw hover:text-accent', className)}
       {...props}
     >
       {children}

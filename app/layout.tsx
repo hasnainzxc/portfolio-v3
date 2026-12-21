@@ -6,6 +6,7 @@ import { Instrument_Serif } from 'next/font/google';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
+import { PaperGrain } from '@/components/home/PaperGrain';
 import { Backdrop } from '@/components/site/Backdrop';
 import { CommandMenu } from '@/components/site/CommandMenu';
 import { Footer } from '@/components/site/Footer';
@@ -62,8 +63,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable}`}
     >
+      <head>
+        <link rel="preconnect" href="https://calendly.com" crossOrigin="" />
+        <link rel="preconnect" href="https://assets.calendly.com" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://calendly.com" />
+        <link rel="dns-prefetch" href="https://assets.calendly.com" />
+      </head>
       <body className="relative isolate flex min-h-dvh flex-col bg-bg text-fg">
         <Backdrop />
+        <PaperGrain />
         <ThemeProvider>
           <Header />
           <main id="main" className="flex-1">
