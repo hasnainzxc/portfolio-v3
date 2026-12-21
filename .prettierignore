@@ -1,2 +1,7 @@
+_legacy
 .next
-build
+.velite
+node_modules
+public
+package-lock.json
+docs

@@ -1,0 +1,306 @@
+/* Scoped prose styles. Wrap MDX output in <div class="prose-site">. */
+.prose-site {
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.prose-site > * + * {
+  margin-top: 1.25em;
+}
+.prose-site p,
+.prose-site .prose-p,
+.prose-site li {
+  color: color-mix(in srgb, var(--fg) 88%, var(--bg));
+}
+.prose-site a:not(.heading-anchor) {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 4px;
+  /* Accent underline draws in from the left on hover/focus (micro-interaction). */
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1.5px;
+  transition:
+    background-size 250ms var(--ease-out-soft),
+    color 200ms var(--ease-out-soft),
+    text-decoration-color 200ms var(--ease-out-soft);
+}
+.prose-site a:not(.heading-anchor):hover,
+.prose-site a:not(.heading-anchor):focus-visible {
+  color: var(--accent);
+  text-decoration-color: transparent;
+  background-size: 100% 1.5px;
+}
+.prose-site .prose-heading {
+  scroll-margin-top: 5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-top: 2.25em;
+  color: var(--fg);
+}
+.prose-site h2 {
+  font-size: 1.5rem;
+}
+.prose-site h3 {
+  font-size: 1.25rem;
+}
+.prose-site h4 {
+  font-size: 1.0625rem;
+}
+.prose-site .heading-anchor {
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+}
+.prose-site .heading-anchor:hover::before {
+  content: '#';
+  position: absolute;
+  left: -1.1em;
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+.prose-site ul,
+.prose-site ol {
+  padding-left: 1.4em;
+}
+.prose-site ul {
+  list-style: disc;
+}
+.prose-site ol {
+  list-style: decimal;
+}
+.prose-site li + li {
+  margin-top: 0.4em;
+}
+.prose-site li::marker {
+  color: var(--muted);
+}
+.prose-site blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 1em;
+  color: var(--muted);
+  font-style: italic;
+}
+.prose-site hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.5em 0;
+}
+.prose-site :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.prose-site .code-block {
+  position: relative;
+}
+.prose-site pre {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+.prose-site pre code {
+  display: grid;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+.prose-site [data-rehype-pretty-code-figure] {
+  margin-top: 1.25em;
+}
+.prose-site [data-rehype-pretty-code-title] {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding: 0 0.25rem 0.4rem;
+}
+.prose-site .code-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+.prose-site .code-block:hover .code-copy,
+.prose-site .code-copy:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .prose-site .code-copy {
+    opacity: 1;
+  }
+}
+.prose-site .prose-figure {
+  margin-top: 1.75em;
+}
+.prose-site .prose-figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.prose-site .prose-figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.prose-site .prose-callout {
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+}
+.prose-site .prose-callout[data-type='warning'] {
+  border-left-color: #f59e0b;
+}
+.prose-site .prose-callout-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+.prose-site .prose-table {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.prose-site table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.prose-site th,
+.prose-site td {
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+.prose-site th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ---------- <Architecture /> ---------- */
+.prose-site .arch {
+  margin-top: 1.75em;
+}
+.arch-frame {
+  position: relative;
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  padding: 1.75rem 0.9rem 0.9rem;
+}
+.arch-frame-label {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: var(--muted);
+}
+.arch-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+}
+.arch-node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+  line-height: 1.35;
+}
+.arch-node-label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--fg);
+}
+.arch-node-sub {
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  color: var(--muted);
+}
+.arch-arrow {
+  display: flex;
+  justify-content: center;
+  color: var(--accent);
+}
+.arch-arrow svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.arch-gap {
+  height: 0.5rem;
+}
+.arch-extra {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  color: var(--muted);
+}
+.prose-site .arch figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+@media (min-width: 1024px) {
+  .arch-flow {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .arch-node {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .arch-arrow {
+    align-items: center;
+    flex: none;
+  }
+  .arch-arrow svg {
+    transform: rotate(-90deg);
+  }
+}

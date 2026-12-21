@@ -1,0 +1,67 @@
+---
+slug: autoapply
+title: "AutoApply"
+pitch: "Job-application automation: parse postings, tailor resumes with LLMs, draft cover letters."
+year: "TODO(owner)"
+role: "TODO(owner): role and scope"
+team: "TODO(owner)"
+status: live
+kind: case-study
+featured: true
+order: 1
+published: true
+outcomes: []
+stack:
+  - group: frontend
+    items: [nextjs, react, typescript, tailwind]
+  - group: backend
+    items: [python, fastapi, nodejs]
+  - group: ai
+    items: [gemini, googleai, langchain, llamaindex, openrouter]
+  - group: data
+    items: [mongodb]
+  - group: infra
+    items: [docker]
+links:
+  live: "https://autoapply-ai-eight.vercel.app/"
+  repo: "https://github.com/hasnainzxc/autoapply"
+cover: /images/projects/autoapply/cover.webp
+gallery:
+  - /images/projects/autoapply/cover.webp
+  - /images/projects/autoapply/shot-02.webp
+  - /images/projects/autoapply/shot-03.webp
+---
+
+## Problem
+
+Applying for jobs is repetitive: read a posting, pull out what matters, rework a resume for it, write a cover letter, fill in a form. Postings are unstructured text, and every one has to be matched against the same candidate profile.
+
+## Architecture
+
+- **Frontend:** Next.js (React, TypeScript, Tailwind).
+- **Backend:** FastAPI service that owns the data pipeline.
+- **LLM pipeline:** job descriptions are parsed into structured requirements, matched against a candidate profile, then used to tailor the resume for ATS compatibility and generate a cover letter. Orchestration uses LangChain and LlamaIndex; models are reached through Gemini and OpenRouter.
+- **Storage:** MongoDB.
+- **Packaging:** Docker.
+
+<Architecture
+  label="AutoApply architecture: a Next.js frontend talks to a FastAPI backend, which runs the LLM pipeline (LangChain and LlamaIndex, models via Gemini and OpenRouter) and stores data in MongoDB. The services are packaged with Docker."
+  frame="Docker"
+  nodes={[
+    { id: 'web', label: 'Frontend', sub: 'Next.js · React · TypeScript' },
+    { id: 'api', label: 'Backend', sub: 'FastAPI' },
+    { id: 'llm', label: 'LLM pipeline', sub: 'LangChain · LlamaIndex · Gemini · OpenRouter' },
+    { id: 'db', label: 'Storage', sub: 'MongoDB' },
+  ]}
+  edges={[['web', 'api'], ['api', 'llm'], ['llm', 'db']]}
+/>
+
+TODO(owner): add a diagram or request-flow description (queueing, auth, how form submission is automated).
+
+## Decisions
+
+TODO(owner): two or three real trade-offs (for example, why FastAPI beside Next.js, why OpenRouter in addition to Gemini, how concurrent user workflows are isolated, how candidate data is kept private).
+
+## My role
+
+TODO(owner): what you designed and built, and over what period.

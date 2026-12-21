@@ -1,0 +1,54 @@
+/* Stack ticker — component-scoped. ~40s loop, edge-fade, pausable; static list under reduced motion. */
+.viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: ticker 40s linear infinite;
+}
+.root:hover .track,
+.root:focus-within .track,
+.root[data-paused='true'] .track {
+  animation-play-state: paused;
+}
+.list {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+.item::after {
+  content: '·';
+  padding-inline: 1rem;
+  opacity: 0.6;
+}
+@keyframes ticker {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .track {
+    display: block;
+    animation: none;
+    width: auto;
+  }
+  .list {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  .dup,
+  .toggle {
+    display: none;
+  }
+  .item:last-child::after {
+    content: none;
+  }
+}

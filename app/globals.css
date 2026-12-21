@@ -1,0 +1,546 @@
+@import 'tailwindcss';
+
+/* Theme switch is driven by next-themes setting [data-theme] on <html>. Light is the default. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ---------- Tokens (docs/DESIGN_V2.md) ---------- */
+/* Revision 2: terracotta on warm paper. Every accent use routes through these vars. */
+:root,
+[data-theme='light'] {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-2: #f3eee6;
+  --border: #e8e1d6;
+  --border-strong: #d6ccbd;
+  --fg: #1c1917;
+  --muted: #6b625a; /* 5.58:1 on paper, 5.17:1 on surface-2 */
+  --accent: #a8481f; /* darkened from #b4532a: 5.44:1 on paper, 5.03:1 on surface-2 */
+  --accent-fg: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+  --accent-glow: none;
+  --card-shadow: 0 1px 2px rgb(41 30 20 / 0.04);
+  --card-shadow-hover: 0 1px 2px rgb(41 30 20 / 0.04), 0 10px 28px -14px rgb(41 30 20 / 0.18);
+
+  /* Liquid glass — controls layer only. */
+  --glass-bg: rgb(255 252 247 / 0.62);
+  --glass-bg-hover: rgb(255 252 247 / 0.82);
+  --glass-border: rgb(255 255 255 / 0.7);
+  --glass-ring: rgb(41 30 20 / 0.08);
+  --glass-hi: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(41 30 20 / 0.04);
+  --glass-shadow: 0 8px 30px rgb(41 30 20 / 0.08), 0 1px 2px rgb(41 30 20 / 0.06);
+  --glass-spec-a: rgb(255 255 255 / 0.6);
+  --glass-spec-b: rgb(255 255 255 / 0.25);
+  --glass-solid: rgb(255 252 247 / 0.94);
+  --glass-opaque: #fffcf7;
+
+  /* Background layer: apricot, sand, soft rose. */
+  --blob-1: rgb(244 176 138 / 0.22);
+  --blob-2: rgb(233 216 190 / 0.3);
+  --blob-3: rgb(239 183 168 / 0.16);
+  --blob-opacity: 1;
+  --dot: rgb(41 30 20 / 0.07);
+  color-scheme: light;
+}
+
+/* Revision 3: "warm night paper". Contrast on bg/surface/surface-2: fg ≥13.9:1, muted ≥6.4:1, accent ≥6.3:1. */
+[data-theme='dark'] {
+  --bg: #100e0d;
+  --surface: #191614;
+  --surface-2: #201c19;
+  --border: rgb(255 236 220 / 0.08);
+  --border-strong: rgb(255 236 220 / 0.16);
+  --fg: #efe8df;
+  --muted: #a89e93;
+  --accent: #e8845a;
+  --accent-fg: #100e0d; /* 7.2:1 on accent */
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --accent-glow: 0 0 24px rgb(232 132 90 / 0.25);
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  --card-shadow-hover: 0 1px 2px rgb(0 0 0 / 0.35), 0 10px 30px -12px rgb(0 0 0 / 0.65);
+
+  --glass-bg: rgb(28 24 22 / 0.55);
+  --glass-bg-hover: rgb(38 33 30 / 0.7);
+  --glass-border: rgb(255 236 220 / 0.12);
+  --glass-ring: rgb(0 0 0 / 0.4);
+  --glass-hi: inset 0 1px 0 rgb(255 236 220 / 0.1), inset 0 -1px 0 rgb(0 0 0 / 0.3);
+  --glass-shadow: 0 10px 40px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.4);
+  --glass-spec-a: rgb(255 236 220 / 0.2);
+  --glass-spec-b: rgb(255 236 220 / 0.07);
+  --glass-solid: rgb(28 24 22 / 0.94);
+  --glass-opaque: #1c1816;
+
+  /* Ember, umber, dusk rose — already at final alpha, so no extra opacity scaling. */
+  --blob-1: rgb(194 65 12 / 0.1);
+  --blob-2: rgb(124 74 45 / 0.14);
+  --blob-3: rgb(159 90 90 / 0.08);
+  --blob-opacity: 1;
+  --dot: rgb(255 236 220 / 0.05);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+
+  --shadow-card: var(--card-shadow);
+  --shadow-card-hover: var(--card-shadow-hover);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+@theme {
+  /* Type scale: 12 / 14 / 16 / 18 / 24 / 32 / 48 / 64 */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 3rem;
+  --text-4xl: 4rem;
+  --text-display: clamp(2.25rem, 5vw + 1rem, 4rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.035em;
+
+  --radius-chip: 8px;
+  --radius-card: 16px;
+
+  --spacing-section: 3.5rem; /* 56px mobile (×2 between sections) */
+  --spacing-section-lg: 4.5rem; /* 72px desktop */
+  --container-site: 1120px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-pulse-dot: pulse-dot 2s var(--ease-out-soft) infinite;
+  --animate-fade-up: fade-up 300ms var(--ease-out-soft) both;
+
+  @keyframes pulse-dot {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    70%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  /* Focus rings are always solid — never glass. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  /* Code blocks from rehype-pretty-code (dual theme via CSS vars). */
+  [data-theme='dark'] [data-rehype-pretty-code-figure] span {
+    color: var(--shiki-dark);
+  }
+  :root:not([data-theme='dark']) [data-rehype-pretty-code-figure] span {
+    color: var(--shiki-light);
+  }
+}
+
+/* ---------- Liquid glass (controls layer only; never nested, never behind body text) ---------- */
+@layer components {
+  .glass {
+    position: relative;
+    isolation: isolate;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      var(--glass-hi),
+      var(--glass-shadow),
+      0 0 0 0.5px var(--glass-ring);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+  /* Specular edge: a 1px gradient ring catching "light" from the top-left. */
+  .glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      var(--glass-spec-a),
+      transparent 35%,
+      transparent 65%,
+      var(--glass-spec-b)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .glass-interactive {
+    transition:
+      background-color 200ms var(--ease-out-soft),
+      transform 200ms var(--ease-out-soft),
+      box-shadow 200ms var(--ease-out-soft);
+  }
+  .glass-interactive:hover {
+    background: var(--glass-bg-hover);
+  }
+
+  /* Chromium-only refraction; the class is added from JS (see Header). */
+  .glass-refract {
+    -webkit-backdrop-filter: blur(20px) saturate(180%) url(#lg-refract);
+    backdrop-filter: blur(20px) saturate(180%) url(#lg-refract);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass,
+    .glass-interactive:hover {
+      background: var(--glass-solid);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass,
+    .glass-refract,
+    .glass-interactive:hover {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: var(--glass-opaque);
+    }
+  }
+  @media (prefers-contrast: more), (forced-colors: active) {
+    .glass,
+    .glass-refract,
+    .glass-interactive:hover {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: Canvas;
+      border-color: CanvasText;
+    }
+    .glass::before {
+      display: none;
+    }
+  }
+
+  /* Solid content surface: white card + hairline (projects, posts, experience). */
+  .surface-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--card-shadow);
+  }
+}
+
+/* Mono section eyebrow: `// selected work`. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Hover lift — transform only, disabled under reduced motion. */
+@utility lift {
+  transition:
+    transform 250ms var(--ease-out-soft),
+    border-color 200ms var(--ease-out-soft),
+    box-shadow 250ms var(--ease-out-soft),
+    background-color 200ms var(--ease-out-soft);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* ---------- Background layer ---------- */
+.backdrop-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: var(--blob-opacity);
+  will-change: auto;
+}
+.backdrop-blob--apricot {
+  top: -220px;
+  left: -200px;
+  width: 640px;
+  height: 640px;
+  background: var(--blob-1);
+}
+.backdrop-blob--sand {
+  top: -180px;
+  right: -180px;
+  width: 600px;
+  height: 600px;
+  background: var(--blob-2);
+}
+.backdrop-blob--rose {
+  top: 40vh;
+  left: -260px;
+  width: 560px;
+  height: 560px;
+  background: var(--blob-3);
+}
+@media (max-width: 767px) {
+  .backdrop-blob {
+    filter: blur(60px);
+    transform: scale(0.6);
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .backdrop-blob--apricot {
+    animation: blob-drift 50s ease-in-out infinite alternate;
+  }
+  .backdrop-blob--sand {
+    animation: blob-drift 50s ease-in-out -17s infinite alternate-reverse;
+  }
+  .backdrop-blob--rose {
+    animation: blob-drift 50s ease-in-out -33s infinite alternate;
+  }
+}
+@keyframes blob-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(60px, 40px, 0);
+  }
+  100% {
+    transform: translate3d(-30px, 70px, 0);
+  }
+}
+.hero-dots {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Hero scribble (decorative strike-through) ---------- */
+.scribble path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 0.08em;
+}
+.scribble .scribble-2 {
+  opacity: 0.85;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scribble path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: scribble-draw 700ms cubic-bezier(0.65, 0, 0.35, 1) 400ms forwards;
+  }
+  .scribble .scribble-2 {
+    animation-delay: 750ms;
+    animation-duration: 500ms;
+  }
+}
+@keyframes scribble-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Dark-mode glow on the hero serif phrase only (`--accent-glow` is `none` in light). */
+@utility accent-glow {
+  text-shadow: var(--accent-glow);
+}
+h1 em.font-serif.text-accent {
+  text-shadow: var(--accent-glow);
+}
+
+/* ---------- Page transitions (React <ViewTransition>; app/template.tsx) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+::view-transition-old(.page-exit) {
+  animation: vt-fade-out 140ms var(--ease-out-soft) both;
+}
+::view-transition-new(.page-enter) {
+  animation: vt-fade-in 200ms var(--ease-out-soft) 60ms both;
+}
+/* Project thumbnail → case-study hero morph. */
+::view-transition-group(.morph) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+::view-transition-image-pair(.morph) {
+  isolation: isolate;
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---------- Reading progress (case studies, posts) ---------- */
+.reading-progress {
+  display: none;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 70;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reading-progress {
+      display: block;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes reading-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Micro-interactions (≤300ms; reduced motion → instant via the global rule) ---------- */
+/* Terracotta underline that draws in from the left on hover / keyboard focus. */
+@utility link-draw {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  /* Anchored to the text's vertical centre so it sits just under single-line text even inside
+     44px-tall touch targets (inline-flex, items-center). */
+  background-position: 0 min(100%, calc(50% + 0.72em));
+  background-size: 0% 1.5px;
+  transition:
+    background-size 250ms var(--ease-out-soft),
+    color 200ms var(--ease-out-soft);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1.5px;
+  }
+}
+
+/* Scroll reveal for list items: a short rise as each item enters the viewport (items stagger
+   naturally as they cross the edge). Transform only — opacity stays 1 so contrast is never affected.
+   Unsupported browsers / reduced motion: items are simply visible. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes reveal-rise {
+  from {
+    transform: translateY(14px);
+  }
+}
+
+/* Copy → check icon morph (components/ui/CopyCheckIcon). */
+.copy-check path {
+  transition:
+    opacity 180ms var(--ease-out-soft),
+    stroke-dashoffset 260ms var(--ease-out-soft) 60ms,
+    transform 200ms var(--ease-out-soft);
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.copy-check .cc-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.copy-check[data-copied='true'] .cc-copy {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.copy-check[data-copied='true'] .cc-check {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
